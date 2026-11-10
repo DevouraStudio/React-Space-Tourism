@@ -3,6 +3,8 @@ import { NavLink } from "react-router"
 import Logo from "../../assets/logo.svg"
 import HamburgerMenuIcon from "../../assets/icon-hamburger.svg"
 
+import { activeClassName } from "../../utils/activeClassName"
+
 const navItems = [
 	{ number: "00", label: "Home" },
 	{ number: "01", label: "Destination" },
@@ -11,13 +13,6 @@ const navItems = [
 ]
 
 const navLinkClasses = "text-white font-Barlow-Condensed text-base font-normal tracking-[2px] h-[96px] flex justify-center items-center"
-
-function activeClassname(isActive) {
-	if (isActive) {
-		return navLinkClasses + " shadow-[inset_0_-3px_0_white]"
-	}
-	return navLinkClasses
-}
 
 export default function Navbar() {
 	return (
@@ -36,7 +31,7 @@ export default function Navbar() {
 						<menu className="flex justify-end items-center gap-[48px] px-[40px] h-full">
 							{navItems.map(item => {
 								return <li key={item.number}>
-									<NavLink className={({ isActive }) => activeClassname(isActive)}>
+									<NavLink className={({ isActive }) => activeClassName(isActive, navLinkClasses)}>
 										<span className="text-white font-Barlow-Condensed text-base font-bold tracking-[2.7px] me-2">{item.number}</span>
 										<span>{item.label}</span>
 									</NavLink>
