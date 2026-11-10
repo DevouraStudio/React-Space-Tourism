@@ -1,9 +1,13 @@
-import { useSearchParams, NavLink } from "react-router"
+import { useSearchParams, Link } from "react-router"
 
 import { destinations } from "../data.json"
 
+import { activeClassName } from "../utils/activeClassName"
+
 import LazyImage from "../components/LazyImage/LazyImage"
 import DestinationStatistics from "../components/DestinationStatistics/DestinationStatistics"
+
+const navLinkClasses = "font-Barlow-Condensed font-normal text-sm tracking-[15%] text-custom-light-blue h-[32px]"
 
 export default function Destination() {
 	const [searchParams] = useSearchParams()
@@ -26,9 +30,11 @@ export default function Destination() {
 					<nav className="flex justify-center w-full mt-[58.5px]">
 						<menu className="flex justify-center gap-[32px] w-full">
 							{destinations.map(destination => {
-								return <NavLink key={destination.name} className="font-Barlow-Condensed font-normal text-sm tracking-[15%] text-custom-light-blue h-[32px]">
+								const isActive = destination.name === bodyParam
+
+								return <Link key={destination.name} className={activeClassName(isActive, navLinkClasses)} >
 									{destination.name.toUpperCase()}
-								</NavLink>
+								</Link>
 							})}
 						</menu>
 					</nav>
