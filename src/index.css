@@ -10,4 +10,5 @@
 	--background-image-mobile-home: url("./assets/background-home-mobile.jpg");
 	--background-image-tablet-home: url("./assets/background-home-tablet.jpg");
 	--background-image-desktop-home: url("./assets/background-home-desktop.jpg");
+	--ease-slow-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
