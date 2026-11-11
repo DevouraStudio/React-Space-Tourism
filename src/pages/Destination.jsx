@@ -24,7 +24,7 @@ export default function Destination() {
 			</p>
 			{bodyObject && (
 				<>
-					<div className="flex justify-center mt-[69.5px]">
+					<div className="flex justify-center mt-[50.5px]">
 						<LazyImage name={`image-${bodyObject.name.toLowerCase()}`} alt={`The ${bodyObject.name} Image`} subFolder="destinations" className="size-[150px]" />
 					</div>
 					<nav className="flex justify-center w-full mt-[58.5px]">
