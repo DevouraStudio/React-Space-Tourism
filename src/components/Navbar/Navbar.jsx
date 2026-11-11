@@ -1,7 +1,7 @@
 import { NavLink } from "react-router"
 
-import Logo from "../../assets/logo.svg"
-import HamburgerMenuIcon from "../../assets/icon-hamburger.svg"
+import Logo from "../../assets/icons/logo.svg"
+import HamburgerMenuIcon from "../../assets/icons/icon-hamburger.svg"
 
 import { activeClassName } from "../../utils/activeClassName"
 
