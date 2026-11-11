@@ -17,7 +17,7 @@ export default function Destination() {
 	const bodyObject = destinations.find(destination => destination.name.toLowerCase() === bodyParam)
 
 	return (
-		<section className="flex flex-col justify-center p-[24px] max-w-[100vw]">
+		<section className="flex flex-col justify-center p-[24px] max-w-[100vw] size-full">
 			<p className="flex justify-center">
 				<span className="font-Barlow-Condensed font-bold text-base tracking-[15%] text-white/15 me-[24px]">01</span>
 				<span className="font-Barlow-Condensed font-normal text-base tracking-[15%] text-white uppercase">Pick your destination</span>
