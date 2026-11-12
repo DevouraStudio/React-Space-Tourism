@@ -13,7 +13,7 @@ export default function OverlayModal({ children, ref }) {
 	})
 
 	return createPortal(
-		<dialog className="w-[254px] h-full max-md:open:flex flex-col items-end gap-[48px] ps-[32px] bg-custom-dark-blue/15 backdrop-blur-[80px] ms-auto" ref={dialog}>
+		<dialog className="w-[254px] max-h-none h-dvh max-md:open:flex flex-col items-end gap-[48px] ps-[32px] bg-custom-dark-blue/15 backdrop-blur-[80px] ms-auto" ref={dialog}>
 			<div className="w-full py-[32px] flex flex-col justify-center">
 				<form method="dialog" className="size-full pe-[24px] flex justify-end">
 					<button className="w-[24px] h-[21px]">
