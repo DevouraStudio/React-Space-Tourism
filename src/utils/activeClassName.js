@@ -1,6 +1,16 @@
-export function activeClassName(isActive, className) {
-	if (isActive) {
-		return className + " shadow-[inset_0_-3px_0_white] transition-shadow duration-600 ease-slow-spring"
+const transitionClasses = " transition-shadow duration-600 ease-slow-spring "
+
+export function activeClassName(isActive, className, mobile) {
+	if (isActive && mobile) {
+		return className + transitionClasses + "shadow-[inset_-3px_0_0_white]"
 	}
-	return className + " hover:shadow-[inset_0_-3px_0_rgba(255,255,255,0.5)] transition-shadow duration-600 ease-slow-spring"
+	else if (isActive && !mobile) {
+		return className + transitionClasses + "shadow-[inset_0_-3px_0_white]"
+	}
+	else {
+		if (mobile) {
+			return className + transitionClasses + "hover:shadow-[inset_-3px_0_0_rgba(255,255,255,0.5)]"
+		}
+		return className + transitionClasses + "hover:shadow-[inset_0_-3px_0_rgba(255,255,255,0.5)]"
+	}
 }
