@@ -35,7 +35,7 @@ export default function Destination() {
 
 									const isActive = bodyName === bodyParam
 
-									return <Link key={destination.name} className={activeClassName(isActive, navLinkClasses)} to={`/destination?body=${bodyName}`} >
+									return <Link key={destination.name} className={activeClassName(isActive, navLinkClasses)} to={`/destinations?body=${bodyName}`} >
 										{destination.name.toUpperCase()}
 									</Link>
 								})}

@@ -13,7 +13,7 @@ export default function Root() {
 		if (pathname === "/") {
 			return rootWrapperClasses + "bg-mobile-home md:max-lg:bg-tablet-home lg:bg-desktop-home"
 		}
-		else if (pathname === "/destination") {
+		else if (pathname === "/destinations") {
 			return rootWrapperClasses + "bg-mobile-destination md:max-lg:bg-tablet-destination lg:bg-desktop-destination"
 		}
 		return rootWrapperClasses
@@ -23,7 +23,7 @@ export default function Root() {
 		if (pathname === "/") {
 			return mainPaddings + "md:py-[128px] lg:px-[165px]"
 		}
-		else if (pathname === "/destination") {
+		else if (pathname === "/destinations") {
 			return mainPaddings + "md:max-lg:py-[40px] lg:px-[165px] lg:py-[48px]"
 		}
 		return mainPaddings

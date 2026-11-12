@@ -10,7 +10,7 @@ const router = createBrowserRouter([
   {
     path: "/", element: <Root />, children: [
       { index: true, element: <Homepage /> },
-      { path: "destination", element: <Destination />, loader: destinationLoader }
+      { path: "destinations", element: <Destination />, loader: destinationLoader }
     ]
   }
 ])
