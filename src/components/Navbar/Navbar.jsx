@@ -1,7 +1,10 @@
+import { useRef } from "react"
 import { NavLink } from "react-router"
 
 import Logo from "../../assets/icons/logo.svg"
 import HamburgerMenuIcon from "../../assets/icons/icon-hamburger.svg"
+
+import OverlayModal from "../OverlayModal/OverlayModal"
 
 import { activeClassName } from "../../utils/activeClassName"
 
@@ -15,11 +18,18 @@ const navItems = [
 const navLinkClasses = "text-white font-Barlow-Condensed text-base font-normal tracking-[2px] h-[96px] flex justify-center items-center"
 
 export default function Navbar() {
+	const overlayMenu = useRef()
+
+	const handleClick = () => {
+		overlayMenu.current.expose()
+	}
+
 	return (
 		<>
+			<OverlayModal ref={overlayMenu} />
 			<section className="flex flex-row justify-between p-[24px] bg-transparent md:hidden">
 				<img src={Logo} alt="Logo" className="w-[40px] h-[40px]" />
-				<button><img src={HamburgerMenuIcon} alt="Hamburger Menu Icon" className="w-[24px] h-[21px]" /></button>
+				<button onClick={handleClick} type="button"><img src={HamburgerMenuIcon} alt="Hamburger Menu Icon" className="w-[24px] h-[21px]" /></button>
 			</section>
 			<section className="hidden md:flex items-center lg:pt-[40px]">
 				<div className="flex flex-1 min-w-px items-center gap-[64px] ps-[40px] lg:ps-[64px] lg:-me-[32px] py-[24px] z-[2]">
