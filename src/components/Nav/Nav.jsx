@@ -3,10 +3,10 @@ import { NavLink } from "react-router"
 import { activeClassName } from "../../utils/activeClassName"
 
 const navItems = [
-	{ number: "00", label: "Home" },
-	{ number: "01", label: "Destination" },
-	{ number: "02", label: "Crew" },
-	{ number: "03", label: "Technology" },
+	{ number: "00", label: "Home", path:"/" },
+	{ number: "01", label: "Destination", path:"/destinations" },
+	{ number: "02", label: "Crew", path:"/crews" },
+	{ number: "03", label: "Technology", path:"/technologies" },
 ]
 
 export default function Nav({ mobile }) {
@@ -33,7 +33,7 @@ export default function Nav({ mobile }) {
 			<menu className={dynamicMenuStyling()}>
 				{navItems.map(item => {
 					return <li key={item.number}>
-						<NavLink className={({ isActive }) => activeClassName(isActive, dynamicNavLinkStyling(), mobile)}>
+						<NavLink className={({ isActive }) => activeClassName(isActive, dynamicNavLinkStyling(), mobile)} to={item.path}>
 							<span className="text-white font-Barlow-Condensed text-base font-bold tracking-[2.7px] me-2">{item.number}</span>
 							<span className="text-white font-Barlow-Condensed text-base font-normal tracking-[2px]">{item.label}</span>
 						</NavLink>
