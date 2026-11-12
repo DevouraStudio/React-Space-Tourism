@@ -11,7 +11,7 @@ export default function Homepage() {
 					because we’ll give you a truly out of this world experience!</p>
 			</section>
 			<div className="flex justify-center items-center max-w-[100vw] lg:max-w-[50vw] h-[50vh]">
-				<Link className="size-[144px] md:size-[272px] p-0 rounded-[999px] bg-white text-custom-dark-blue font-Bellefair font-normal text-lg md:text-[32px] uppercase flex justify-center items-center gap-[8px]">Explore</Link>
+				<Link className="size-[144px] md:size-[272px] p-0 rounded-[999px] bg-white text-custom-dark-blue font-Bellefair font-normal text-lg md:text-[32px] uppercase flex justify-center items-center gap-[8px]" to="/destination">Explore</Link>
 			</div>
 		</section>
 	)
