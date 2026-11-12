@@ -31,9 +31,11 @@ export default function Destination() {
 						<nav className="flex justify-center w-full">
 							<menu className="flex justify-center lg:justify-start gap-[32px] w-full">
 								{destinations.map(destination => {
-									const isActive = destination.name === bodyParam
+									const bodyName = destination.name.toLowerCase()
 
-									return <Link key={destination.name} className={activeClassName(isActive, navLinkClasses)} >
+									const isActive = bodyName === bodyParam
+
+									return <Link key={destination.name} className={activeClassName(isActive, navLinkClasses)} to={`/destination?body=${bodyName}`} >
 										{destination.name.toUpperCase()}
 									</Link>
 								})}
