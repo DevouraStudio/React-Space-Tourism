@@ -4,10 +4,12 @@ import Navbar from "../components/Navbar/Navbar"
 
 const rootWrapperClasses = "min-h-screen bg-no-repeat bg-center bg-cover "
 
+const mainPaddings = "p-[24px] md:max-lg:px-[40px] "
+
 export default function Root() {
 	const { pathname } = useLocation()
 
-	const dynamicStyling = () => {
+	const dynamicBackgroundImage = () => {
 		if (pathname === "/") {
 			return rootWrapperClasses + "bg-mobile-home md:max-lg:bg-tablet-home lg:bg-desktop-home"
 		}
@@ -17,10 +19,20 @@ export default function Root() {
 		return rootWrapperClasses
 	}
 
+	const dynamicMainPaddings = () => {
+		if (pathname === "/") {
+			return mainPaddings + "md:py-[128px] lg:px-[165px]"
+		}
+		else if (pathname === "/destination") {
+			return mainPaddings + "md:max-lg:py-[40px] lg:px-[165px] lg:py-[48px]"
+		}
+		return mainPaddings
+	}
+
 	return (
-		<div className={dynamicStyling()}>
+		<div className={dynamicBackgroundImage()}>
 			<Navbar />
-			<main className="p-[24px] md:max-lg:px-[40px] md:py-[128px] lg:px-[165px]">
+			<main className={dynamicMainPaddings()}>
 				<Outlet />
 			</main>
 		</div>
