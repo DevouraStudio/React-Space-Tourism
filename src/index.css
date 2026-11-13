@@ -13,5 +13,6 @@
 	--background-image-mobile-destination: url("./assets/backgrounds/destination/background-destination-mobile.jpg");
 	--background-image-tablet-destination: url("./assets/backgrounds/destination/background-destination-tablet.jpg");
 	--background-image-desktop-destination: url("./assets/backgrounds/destination/background-destination-desktop.jpg");
+	--background-image-mobile-crew: url("./assets/backgrounds/crew/background-crew-mobile.jpg");
 	--ease-slow-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
