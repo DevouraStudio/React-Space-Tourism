@@ -4,7 +4,7 @@ import Logo from "../../assets/icons/logo.svg"
 import HamburgerMenuIcon from "../../assets/icons/icon-hamburger.svg"
 
 import OverlayModal from "../OverlayModal/OverlayModal"
-import Nav from "../Nav/Nav"
+import MainNav from "../MainNav/MainNav"
 
 export default function Navbar() {
 	const overlayMenu = useRef()
@@ -16,7 +16,7 @@ export default function Navbar() {
 	return (
 		<>
 			<OverlayModal ref={overlayMenu}>
-				<Nav mobile />
+				<MainNav mobile />
 			</OverlayModal>
 			<section className="flex flex-row justify-between p-[24px] bg-transparent md:hidden">
 				<img src={Logo} alt="Logo" className="w-[40px] h-[40px]" />
@@ -28,7 +28,7 @@ export default function Navbar() {
 					<hr className="hidden lg:block flex-1 min-w-px border-white/[25%]" />
 				</div>
 				<section className="flex flex-1 min-w-[664px] bg-white/5 backdrop-blur-[40px] z-[1]">
-					<Nav />
+					<MainNav />
 				</section>
 			</section>
 		</>
