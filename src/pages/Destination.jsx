@@ -6,6 +6,7 @@ import { activeClassName } from "../utils/activeClassName"
 
 import LazyImage from "../components/LazyImage/LazyImage"
 import DestinationStatistics from "../components/DestinationStatistics/DestinationStatistics"
+import SectionEyebrow from "../components/SectionEyebrow/SectionEyebrow"
 
 const navLinkClasses = "font-Barlow-Condensed font-normal text-sm md:text-base tracking-[15%] md:tracking-[2px] text-custom-light-blue h-[32px]"
 
@@ -18,10 +19,7 @@ export default function Destination() {
 
 	return (
 		<section className="flex flex-col justify-center max-w-screen size-full gap-[24px]">
-			<p className="flex justify-center md:justify-start">
-				<span className="font-Barlow-Condensed font-bold text-base md:max-lg:text-xl lg:text-[28px] tracking-[15%] lg:tracking-[4.72px] text-white/25 me-[24px]">01</span>
-				<span className="font-Barlow-Condensed font-normal text-base md:max-lg:text-xl lg:text-[28px] tracking-[15%] text-white uppercase">Pick your destination</span>
-			</p>
+			<SectionEyebrow value="01" message="Pick your destination" />
 			{bodyObject && (
 				<section className="flex flex-col lg:flex-row gap-[32px]">
 					<div className="flex justify-center py-[26.5px] md:max-lg:py-[42px] lg:py-[127px] size-full">
