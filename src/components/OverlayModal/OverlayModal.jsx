@@ -8,7 +8,8 @@ export default function OverlayModal({ children, ref }) {
 
 	useImperativeHandle(ref, () => {
 		return {
-			expose: function () { dialog.current.showModal() }
+			expose: function () { dialog.current.showModal() },
+			close: function () { dialog.current.close() }
 		}
 	})
 
