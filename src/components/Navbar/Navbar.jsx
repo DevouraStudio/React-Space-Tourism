@@ -1,4 +1,5 @@
-import { useRef } from "react"
+import { useRef, useEffect } from "react"
+import { useLocation } from "react-router"
 
 import Logo from "../../assets/icons/logo.svg"
 import HamburgerMenuIcon from "../../assets/icons/icon-hamburger.svg"
@@ -8,10 +9,15 @@ import MainNav from "../MainNav/MainNav"
 
 export default function Navbar() {
 	const overlayMenu = useRef()
+	const { pathname } = useLocation()
 
 	const handleClick = () => {
 		overlayMenu.current.expose()
 	}
+
+	useEffect(() => {
+		overlayMenu.current.close()
+	}, [pathname])
 
 	return (
 		<>
