@@ -17,7 +17,7 @@ export default function Root() {
 			return rootWrapperClasses + "bg-mobile-destination md:max-lg:bg-tablet-destination lg:bg-desktop-destination"
 		}
 		else if (pathname === "/crews") {
-			return rootWrapperClasses + "bg-mobile-crew"
+			return rootWrapperClasses + "bg-mobile-crew md:max-lg:bg-tablet-crew"
 		}
 		return rootWrapperClasses
 	}
