@@ -2,7 +2,7 @@ import { useSearchParams, Link } from "react-router"
 
 import { destinations } from "../data.json"
 
-import { activeClassName } from "../utils/activeClassName"
+import { activeNavItemClassName } from "../utils/activeClassName"
 
 import LazyImage from "../components/LazyImage/LazyImage"
 import DestinationStatistics from "../components/DestinationStatistics/DestinationStatistics"
@@ -33,7 +33,7 @@ export default function Destination() {
 
 									const isActive = bodyName === bodyParam
 
-									return <Link key={destination.name} className={activeClassName(isActive, navLinkClasses)} to={`/destinations?body=${bodyName}`} >
+									return <Link key={destination.name} className={activeNavItemClassName(isActive, navLinkClasses)} to={`/destinations?body=${bodyName}`} >
 										{destination.name.toUpperCase()}
 									</Link>
 								})}

@@ -1,6 +1,6 @@
 import { NavLink } from "react-router"
 
-import { activeClassName } from "../../utils/activeClassName"
+import { activeNavItemClassName } from "../../utils/activeClassName"
 
 const navItems = [
 	{ number: "00", label: "Home", path:"/" },
@@ -33,7 +33,7 @@ export default function Nav({ mobile }) {
 			<menu className={dynamicMenuStyling()}>
 				{navItems.map(item => {
 					return <li key={item.number}>
-						<NavLink className={({ isActive }) => activeClassName(isActive, dynamicNavLinkStyling(), mobile)} to={item.path}>
+						<NavLink className={({ isActive }) => activeNavItemClassName(isActive, dynamicNavLinkStyling(), mobile)} to={item.path}>
 							<span className="text-white font-Barlow-Condensed text-base font-bold tracking-[2.7px] me-2">{item.number}</span>
 							<span className="text-white font-Barlow-Condensed text-base font-normal tracking-[2px]">{item.label}</span>
 						</NavLink>

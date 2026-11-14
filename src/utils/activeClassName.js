@@ -1,6 +1,6 @@
 const transitionClasses = " transition-shadow duration-600 ease-slow-spring "
 
-export function activeClassName(isActive, className, mobile) {
+export function activeNavItemClassName(isActive, className, mobile) {
 	if (isActive && mobile) {
 		return className + transitionClasses + "shadow-[inset_-3px_0_0_white]"
 	}
