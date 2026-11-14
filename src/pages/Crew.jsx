@@ -21,17 +21,17 @@ export default function Crew() {
 	}
 
 	return (
-		<section className="size-full flex flex-col gap-[24px] items-center">
+		<section className="size-full flex flex-col gap-[24px]">
 			<SectionEyebrow value="02" message="Meet your crew" />
 			{
 				roleObject && <>
-					<section className="size-full flex flex-col items-center gap-[32px] pt-[40px]">
+					<section className="size-full flex flex-col items-center gap-[32px] md:max-lg:px-[88px] md:max-lg:pb-[32px] pt-[40px]">
 						<section className="w-full flex flex-col items-center gap-[24px]">
 							<section className="w-full flex flex-col items-center gap-[8px]">
-								<p className="w-full text-white/50 text-center font-Bellefair font-normal text-sm uppercase">{roleObject.role}</p>
-								<h1 className="w-full text-white text-center font-Bellefair font-normal text-2xl uppercase">{roleObject.name}</h1>
+								<p className="w-full text-white/50 text-center font-Bellefair font-normal text-sm md:max-lg:text-2xl uppercase">{roleObject.role}</p>
+								<h1 className="w-full text-white text-center font-Bellefair font-normal text-2xl md:max-lg:text-[40px] uppercase">{roleObject.name}</h1>
 							</section>
-							<p className="w-full text-custom-light-blue text-center font-Barlow font-normal text-base/[180%]">{roleObject.bio}</p>
+							<p className="w-full text-custom-light-blue text-center font-Barlow font-normal text-[15px]/[180%] md:max-lg:text-base/[180%]">{roleObject.bio}</p>
 						</section>
 						<nav className="w-full">
 							<menu className="w-full flex justify-center gap-[16px]">
@@ -45,8 +45,8 @@ export default function Crew() {
 							</menu>
 						</nav>
 					</section>
-					<div className="size-full flex justify-center">
-						<LazyImage name={imageSrcGenerator()} alt={roleObject.name} subFolder="crews" className="w-[271.24px] h-[340px] object-contain" />
+					<div className="size-full flex justify-center md:max-lg:-mb-10">
+						<LazyImage name={imageSrcGenerator()} alt={roleObject.name} subFolder="crews" className="w-[304.39px] md:max-lg:w-[501.34px] h-[300.37px] md:max-lg:h-[494.72px] object-contain" />
 					</div>
 				</>
 			}

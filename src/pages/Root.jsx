@@ -29,6 +29,9 @@ export default function Root() {
 		else if (pathname === "/destinations") {
 			return mainPaddings + "md:max-lg:py-[40px] lg:px-[165px] lg:py-[48px]"
 		}
+		else if (pathname === "/crews") {
+			return mainPaddings + "md:max-lg:py-[40px]"
+		}
 		return mainPaddings
 	}
 
