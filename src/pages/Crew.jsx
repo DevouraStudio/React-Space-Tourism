@@ -4,6 +4,9 @@ import SectionEyebrow from "../components/SectionEyebrow/SectionEyebrow"
 import LazyImage from "../components/LazyImage/LazyImage"
 
 import { crew } from "../data.json"
+import { activePaginationClassName } from "../utils/activeClassName"
+
+const linkClasses = "size-[10px] bg-white rounded-full"
 
 export default function Crew() {
 	const [searchParams] = useSearchParams()
@@ -35,7 +38,9 @@ export default function Crew() {
 								{crew.map(member => {
 									const role = member.role.toLowerCase()
 
-									return <Link key={member.role} to={`/crews?role=${role}`} className="size-[10px] bg-white opacity-[17.44%] rounded-full hover:opacity-50 hover:transition-opacity duration-600 ease-slow-spring" ></Link>
+									const isActive = role === roleParam
+
+									return <Link key={member.role} to={`/crews?role=${role}`} className={activePaginationClassName(isActive, linkClasses)} aria-label={member.role} ></Link>
 								})}
 							</menu>
 						</nav>
