@@ -14,3 +14,11 @@ export function activeNavItemClassName(isActive, className, mobile) {
 		return updatedClassName + "hover:shadow-[inset_0_-3px_0_rgba(255,255,255,0.5)]"
 	}
 }
+
+export function activePaginationClassName(isActive, className) {
+	const updatedClassName = className + " transition-opacity duration-600 ease-slow-spring "
+	if (isActive) {
+		return updatedClassName + "opacity-100"
+	}
+	return updatedClassName + "opacity-[17.44%] hover:opacity-50"
+}
