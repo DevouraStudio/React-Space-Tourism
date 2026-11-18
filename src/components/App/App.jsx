@@ -4,6 +4,7 @@ import Root from "../../pages/Root"
 import Homepage from "../../pages/Homepage"
 import Destination from '../../pages/Destination'
 import Crew from '../../pages/Crew'
+import Technology from "../../pages/Technology"
 
 import { loader as queryLoader } from "../../loaders/queryLoader"
 
@@ -12,7 +13,8 @@ const router = createBrowserRouter([
     path: "/", element: <Root />, children: [
       { index: true, element: <Homepage /> },
       { path: "destinations", element: <Destination />, loader: ({ request }) => queryLoader(request, "name", "moon") },
-      { path: "crews", element: <Crew />, loader: ({ request }) => queryLoader(request, "role", "commander") }
+      { path: "crews", element: <Crew />, loader: ({ request }) => queryLoader(request, "role", "commander") },
+      { path: "technologies", element: <Technology /> }
     ]
   }
 ])
