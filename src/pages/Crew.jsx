@@ -47,8 +47,16 @@ export default function Crew() {
 							</nav>
 						</section>
 					</div>
-					<div className="w-full lg:flex-1 lg:min-w-0 h-full flex flex-col justify-center items-center md:max-lg:-mb-10 py-[33px] md:max-lg:py-0 lg:py-0 px-[27.88px] md:max-lg:px-[120.63px] lg:px-0">
-						<LazyImage name={imageSrcGenerator()} alt={roleObject.name} subFolder="crews" className="w-[304.39px] md:max-lg:w-[501.34px] lg:w-full lg:max-w-[539px] h-[300.37px] md:max-lg:h-[494.72px] lg:h-auto lg:aspect-[539/676] lg:max-h-full object-contain lg:object-bottom" />
+					<div className="w-full lg:flex-1 lg:min-w-0 h-full flex flex-col justify-center items-center md:max-lg:-mb-10 py-[33px] md:max-lg:py-0 lg:py-0 px-[27.88px] md:max-lg:px-[120.63px] lg:px-0 relative overflow-hidden">
+						<div className="relative w-[304.39px] md:max-lg:w-[501.34px] lg:w-full lg:max-w-[539px] h-[300.37px] md:max-lg:h-[494.72px] lg:h-auto lg:aspect-[539/676] lg:max-h-full">
+							<LazyImage
+								name={imageSrcGenerator()}
+								alt={roleObject.name}
+								subFolder="crews"
+								className="w-full h-full object-contain lg:object-bottom drop-shadow-[0_6px_18px_rgba(0,0,0,0.12)]"
+							/>
+							<div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent from-60% via-[#0b0b18]/40 via-80% to-[#0b0b18]" />
+						</div>
 					</div>
 				</section>
 			}
