@@ -16,5 +16,6 @@
 	--background-image-mobile-crew: url("./assets/backgrounds/crew/background-crew-mobile.jpg");
 	--background-image-tablet-crew: url("./assets/backgrounds/crew/background-crew-tablet.jpg");
 	--background-image-desktop-crew: url("./assets/backgrounds/crew/background-crew-desktop.jpg");
+	--background-image-mobile-technology: url("./assets/backgrounds/technology/background-technology-mobile.jpg");
 	--ease-slow-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
