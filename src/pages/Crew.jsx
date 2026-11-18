@@ -3,7 +3,7 @@ import { Link } from "react-router"
 import SectionEyebrow from "../components/SectionEyebrow/SectionEyebrow"
 import LazyImage from "../components/LazyImage/LazyImage"
 
-import { crew } from "../data.json"
+import { crews } from "../data.json"
 
 import { activePaginationClassName } from "../utils/activeClassName"
 
@@ -12,7 +12,7 @@ import { useQueryValidation } from "../hooks/useQueryValidation"
 const linkClasses = "size-[10px] lg:size-[15px] bg-white rounded-full"
 
 export default function Crew() {
-	const { queryInfo, queryParam } = useQueryValidation("role", "commander", crew)
+	const { queryInfo, queryParam } = useQueryValidation("role", "commander", crews)
 
 	const imageSrcGenerator = () => {
 		const splittedName = queryInfo.name.toLowerCase().split(" ")
@@ -35,7 +35,7 @@ export default function Crew() {
 							</section>
 							<nav className="w-full lg:pb-[48px]">
 								<menu className="w-full flex justify-center lg:justify-start gap-[16px] lg:gap-[clamp(24px,2.778vw,40px)]">
-									{crew.map(member => {
+									{crews.map(member => {
 										const role = member.role.toLowerCase()
 
 										const isActive = role === queryParam
