@@ -5,14 +5,14 @@ import Homepage from "../../pages/Homepage"
 import Destination from '../../pages/Destination'
 import Crew from '../../pages/Crew'
 
-import { loader as destinationLoader } from "../../loaders/destinationLoader"
+import { loader as queryLoader } from "../../loaders/queryLoader"
 
 const router = createBrowserRouter([
   {
     path: "/", element: <Root />, children: [
       { index: true, element: <Homepage /> },
-      { path: "destinations", element: <Destination />, loader: destinationLoader },
-      {path: "crews", element: <Crew />}
+      { path: "destinations", element: <Destination />, loader: ({ request }) => queryLoader(request, "body", "moon") },
+      { path: "crews", element: <Crew />, loader: ({ request }) => queryLoader(request, "role", "commander") }
     ]
   }
 ])
