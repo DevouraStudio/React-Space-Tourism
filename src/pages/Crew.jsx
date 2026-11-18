@@ -1,22 +1,21 @@
-import { useSearchParams, Link } from "react-router"
+import { Link } from "react-router"
 
 import SectionEyebrow from "../components/SectionEyebrow/SectionEyebrow"
 import LazyImage from "../components/LazyImage/LazyImage"
 
 import { crew } from "../data.json"
+
 import { activePaginationClassName } from "../utils/activeClassName"
+
+import { useQueryValidation } from "../hooks/useQueryValidation"
 
 const linkClasses = "size-[10px] lg:size-[15px] bg-white rounded-full"
 
 export default function Crew() {
-	const [searchParams] = useSearchParams()
-
-	const roleParam = searchParams.get("role") || "commander"
-
-	const roleObject = crew.find(member => member.role.toLowerCase() === roleParam)
+	const { queryInfo, queryParam } = useQueryValidation("role", "commander", crew)
 
 	const imageSrcGenerator = () => {
-		const splittedName = roleObject.name.toLowerCase().split(" ")
+		const splittedName = queryInfo.name.toLowerCase().split(" ")
 		return `image-${splittedName[0]}-${splittedName[1]}`
 	}
 
@@ -24,22 +23,22 @@ export default function Crew() {
 		<section className="size-full flex flex-col gap-[24px]">
 			<SectionEyebrow value="02" message="Meet your crew" />
 			{
-				roleObject && <section className="w-full lg:w-full h-full lg:h-[min(max(734px,calc(100dvh_-_290px)),880px)] flex flex-col lg:flex-row gap-[32px]">
+				queryInfo && <section className="w-full lg:w-full h-full lg:h-[min(max(734px,calc(100dvh_-_290px)),880px)] flex flex-col lg:flex-row gap-[32px]">
 					<div className="w-full lg:flex-1 lg:min-w-0 h-full md:max-lg:px-[88px] md:max-lg:pb-[32px]">
 						<section className="size-full flex flex-col items-center gap-[24px] lg:gap-[clamp(24px,2.778vw,40px)] pt-[40px] lg:pt-0">
 							<section className="w-full h-full lg:h-auto lg:flex-1 flex flex-col justify-center items-center gap-[24px]">
 								<section className="w-full flex flex-col items-center gap-[8px] md:gap-[16px] ">
-									<p className="w-full text-white/50 text-center lg:text-start font-Bellefair font-normal text-sm md:max-lg:text-2xl lg:text-[length:clamp(22px,2.222vw,32px)] uppercase">{roleObject.role}</p>
-									<h1 className="w-full text-white text-center lg:text-start font-Bellefair font-normal text-2xl md:max-lg:text-[40px] lg:text-[length:clamp(40px,3.889vw,56px)] uppercase">{roleObject.name}</h1>
+									<p className="w-full text-white/50 text-center lg:text-start font-Bellefair font-normal text-sm md:max-lg:text-2xl lg:text-[length:clamp(22px,2.222vw,32px)] uppercase">{queryInfo.role}</p>
+									<h1 className="w-full text-white text-center lg:text-start font-Bellefair font-normal text-2xl md:max-lg:text-[40px] lg:text-[length:clamp(40px,3.889vw,56px)] uppercase">{queryInfo.name}</h1>
 								</section>
-								<p className="w-full text-custom-light-blue text-center lg:text-start font-Barlow font-normal text-[15px]/[180%] md:max-lg:text-base/[180%] lg:text-[length:clamp(15px,1.25vw,18px)]/[180%]">{roleObject.bio}</p>
+								<p className="w-full text-custom-light-blue text-center lg:text-start font-Barlow font-normal text-[15px]/[180%] md:max-lg:text-base/[180%] lg:text-[length:clamp(15px,1.25vw,18px)]/[180%]">{queryInfo.bio}</p>
 							</section>
 							<nav className="w-full lg:pb-[48px]">
 								<menu className="w-full flex justify-center lg:justify-start gap-[16px] lg:gap-[clamp(24px,2.778vw,40px)]">
 									{crew.map(member => {
 										const role = member.role.toLowerCase()
 
-										const isActive = role === roleParam
+										const isActive = role === queryParam
 
 										return <Link key={member.role} to={`/crews?role=${role}`} className={activePaginationClassName(isActive, linkClasses)} aria-label={member.role} ></Link>
 									})}
@@ -51,7 +50,7 @@ export default function Crew() {
 						<div className="relative w-[304.39px] md:max-lg:w-[501.34px] lg:w-full lg:max-w-[539px] h-[300.37px] md:max-lg:h-[494.72px] lg:h-auto lg:aspect-[539/676] lg:max-h-full">
 							<LazyImage
 								name={imageSrcGenerator()}
-								alt={roleObject.name}
+								alt={queryInfo.name}
 								subFolder="crews"
 								className="w-full h-full object-contain lg:object-bottom drop-shadow-[0_6px_18px_rgba(0,0,0,0.12)]"
 							/>
