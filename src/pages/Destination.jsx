@@ -16,37 +16,39 @@ export default function Destination() {
 	const { queryInfo, queryParam } = useQueryValidation("name", "moon", destinations)
 
 	return (
-		<section className="flex flex-col justify-center max-w-screen size-full gap-[24px]">
-			<SectionEyebrow value="01" message="Pick your destination" />
-			{queryInfo && (
-				<section className="flex flex-col lg:flex-row gap-[32px]">
-					<div className="flex justify-center py-[26.5px] md:max-lg:py-[42px] lg:py-[127px] size-full">
-						<LazyImage name={`image-${queryInfo.name.toLowerCase()}`} alt={`The ${queryInfo.name} Image`} subFolder="destinations" className="size-[150px] md:max-lg:size-[300px] lg:size-[480px] object-contain" />
-					</div>
-					<section className="flex flex-col w-full md:max-lg:size-full md:max-lg:py-[11.5px] md:max-lg:px-[87px] lg:py-[133px] lg:px-[47px] gap-[24px] lg:gap-[40px]">
-						<nav className="flex justify-center w-full">
-							<menu className="flex justify-center lg:justify-start gap-[32px] w-full">
-								{destinations.map(destination => {
-									const isActive = destination.name.toLowerCase() === queryParam
+		<main className="p-[24px] md:max-lg:px-[40px] md:max-lg:py-[40px] lg:px-[165px] lg:py-[48px]">
+			<section className="flex flex-col justify-center max-w-screen size-full gap-[24px]">
+				<SectionEyebrow value="01" message="Pick your destination" />
+				{queryInfo && (
+					<section className="flex flex-col lg:flex-row gap-[32px]">
+						<div className="flex justify-center py-[26.5px] md:max-lg:py-[42px] lg:py-[127px] size-full">
+							<LazyImage name={`image-${queryInfo.name.toLowerCase()}`} alt={`The ${queryInfo.name} Image`} subFolder="destinations" className="size-[150px] md:max-lg:size-[300px] lg:size-[480px] object-contain" />
+						</div>
+						<section className="flex flex-col w-full md:max-lg:size-full md:max-lg:py-[11.5px] md:max-lg:px-[87px] lg:py-[133px] lg:px-[47px] gap-[24px] lg:gap-[40px]">
+							<nav className="flex justify-center w-full">
+								<menu className="flex justify-center lg:justify-start gap-[32px] w-full">
+									{destinations.map(destination => {
+										const isActive = destination.name.toLowerCase() === queryParam
 
-									return <Link key={destination.name} className={activeNavItemClassName(isActive, navLinkClasses)} to={`/destinations?name=${destination.name.toLowerCase()}`} >
-										{destination.name.toUpperCase()}
-									</Link>
-								})}
-							</menu>
-						</nav>
-						<div className="flex flex-col gap-[16px]">
-							<h1 className="text-center lg:text-start w-full text-white font-Bellefair font-normal text-[56px] md:max-lg:text-[80px] lg:text-8xl uppercase">{queryInfo.name}</h1>
-							<p className="w-full text-center lg:text-start text-custom-light-blue font-Barlow font-normal text-[15px]/[180%] md:max-lg:text-base/[180%]">{queryInfo.description}</p>
-						</div>
-						<hr className="w-full border-white/[25%]" />
-						<div className="flex flex-col md:flex-row gap-[24px]">
-							<DestinationStatistics label="AVG. Distance" value={queryInfo.distance} />
-							<DestinationStatistics label="EST. Travel time" value={queryInfo.travel} />
-						</div>
+										return <Link key={destination.name} className={activeNavItemClassName(isActive, navLinkClasses)} to={`/destinations?name=${destination.name.toLowerCase()}`} >
+											{destination.name.toUpperCase()}
+										</Link>
+									})}
+								</menu>
+							</nav>
+							<div className="flex flex-col gap-[16px]">
+								<h1 className="text-center lg:text-start w-full text-white font-Bellefair font-normal text-[56px] md:max-lg:text-[80px] lg:text-8xl uppercase">{queryInfo.name}</h1>
+								<p className="w-full text-center lg:text-start text-custom-light-blue font-Barlow font-normal text-[15px]/[180%] md:max-lg:text-base/[180%]">{queryInfo.description}</p>
+							</div>
+							<hr className="w-full border-white/[25%]" />
+							<div className="flex flex-col md:flex-row gap-[24px]">
+								<DestinationStatistics label="AVG. Distance" value={queryInfo.distance} />
+								<DestinationStatistics label="EST. Travel time" value={queryInfo.travel} />
+							</div>
+						</section>
 					</section>
-				</section>
-			)}
-		</section>
+				)}
+			</section>
+		</main>
 	)
 }
