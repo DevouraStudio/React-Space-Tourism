@@ -22,3 +22,10 @@ export function activePaginationClassName(isActive, className) {
 	}
 	return updatedClassName + "opacity-[17.44%] hover:opacity-50"
 }
+
+export function activeNumeralPaginationClassName(isActive, className) {
+	if (isActive) {
+		return className + "bg-white text-custom-dark-blue"
+	}
+	return className + "text-white"
+}
