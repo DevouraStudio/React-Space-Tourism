@@ -30,6 +30,11 @@ export default function LazyImage({ name, alt, subFolder, className, sources = [
 
     sources.forEach((source) => {
       const folder = getSourceFolder(source, subFolder)
+
+      if (!window.matchMedia(source.media).matches) {
+        return
+      }
+
       const loader = images[`../../assets/${folder}/${source.name}.webp`]
 
       if (loader) {
