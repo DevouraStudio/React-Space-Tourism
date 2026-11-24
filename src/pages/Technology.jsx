@@ -9,7 +9,7 @@ import { technologies } from "../data.json"
 import { dynamicImageSrcGenerator } from "../utils/dynamicImageSrcGenerator"
 import { activeNumeralPaginationClassName } from "../utils/activeClassName"
 
-const linkClasses = "flex flex-col justify-center items-center size-[40px] md:max-lg:size-[56px] rounded-full bg-transparent inset-ring inset-ring-white/25 hover:inset-ring-white font-Bellefair font-normal text-lg md:max-lg:text-2xl text-center transition duration-600 ease-slow-spring "
+const linkClasses = "flex flex-col justify-center items-center size-[40px] md:max-lg:size-[56px] lg:size-[80px] rounded-full bg-transparent inset-ring inset-ring-white/25 hover:inset-ring-white font-Bellefair font-normal text-lg md:max-lg:text-2xl lg:text-[32px] text-center transition duration-600 ease-slow-spring "
 
 export default function Technology() {
 	const { queryInfo, queryParam } = useQueryValidation("name", "launch vehicle", technologies)
@@ -17,17 +17,17 @@ export default function Technology() {
 	const imageName = dynamicImageSrcGenerator(queryInfo)
 
 	return (
-		<main className="px-[24px] pt-[24px] pb-[48px] md:max-lg:p-[40px]">
+		<main className="px-[24px] pt-[24px] pb-[48px] md:max-lg:p-[40px] lg:ps-[165px] lg:pe-0 lg:py-[48px]">
 			<section className="size-full flex flex-col gap-[24px]">
 				<SectionEyebrow value="03" message="Space launch 101" />
 				{queryInfo && (
-					<section className="size-full flex flex-col gap-[32px]">
-						<div className="max-w-dvw pt-[64px] flex flex-col -mx-[24px] md:max-lg:-mx-[40px]">
-							<LazyImage name={imageName + "-landscape"} alt={`${queryInfo.name} image`} subFolder="technologies" className="size-full object-fill" />
+					<section className="size-full flex flex-1 flex-col justify-center lg:flex-row-reverse gap-[32px]">
+						<div className="max-w-dvw lg:max-w-[50dvw] pt-[64px] lg:pt-0 flex flex-col lg:justify-center max-md:-mx-[24px] md:max-lg:-mx-[40px] lg:h-[600px]">
+							<LazyImage name={imageName + "-landscape"} alt={`${queryInfo.name} image`} subFolder="technologies/landscapes" className="w-full h-full lg:w-[50dvw] object-fill" sources={[{ media: "(min-width: 64rem)", name: imageName + "-portrait", subFolder: "technologies/portraits" }]} />
 						</div>
-						<section className="w-full flex flex-col gap-[40px]">
-							<nav className="w-full">
-								<menu className="w-full flex justify-center gap-[16px]">
+						<section className="w-full lg:w-[50dvw] flex flex-col lg:flex-row gap-[40px] lg:gap-[64px]">
+							<nav className="w-full lg:w-fit flex justify-center items-center">
+								<menu className="w-full flex lg:flex-col justify-center gap-[16px] lg:gap-[32px]">
 									{technologies.map((tech, index) => {
 										const techName = tech.name.toLowerCase()
 
@@ -39,12 +39,12 @@ export default function Technology() {
 									})}
 								</menu>
 							</nav>
-							<section className="w-full flex flex-col items-center gap-[16px]">
+							<section className="w-full flex flex-col lg:justify-center items-center gap-[16px] lg:gap-[24px]">
 								<div className="w-full flex flex-col gap-[16px]">
-									<p className="w-full font-Bellefair font-normal text-lg md:max-lg:text-2xl text-center text-white/50 uppercase">The terminology...</p>
-									<h1 className="w-full font-Bellefair font-normal text-2xl md:max-lg:text-[40px] text-center text-white uppercase">{queryInfo.name}</h1>
+									<p className="w-full font-Bellefair font-normal text-lg md:max-lg:text-2xl lg:text-[32px] text-center lg:text-start text-white/50 uppercase">The terminology...</p>
+									<h1 className="w-full font-Bellefair font-normal text-2xl md:max-lg:text-[40px] lg:text-[56px] text-center lg:text-start text-white uppercase">{queryInfo.name}</h1>
 								</div>
-								<p className="w-full md:max-lg:w-[75%] font-Barlow font-normal text-[15px]/[180%] md:max-lg:text-base/[180%] text-center text-custom-light-blue">{queryInfo.description}</p>
+								<p className="w-full md:max-lg:w-[75%] font-Barlow font-normal text-[15px]/[180%] md:max-lg:text-base/[180%] lg:text-lg/[180%] text-center lg:text-start text-custom-light-blue">{queryInfo.description}</p>
 							</section>
 						</section>
 					</section>
