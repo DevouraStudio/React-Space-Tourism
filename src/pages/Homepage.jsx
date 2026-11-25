@@ -2,7 +2,7 @@ import { Link } from "react-router"
 
 export default function Homepage() {
 	return (
-		<main className="p-[24px] md:max-lg:px-[40px] md:py-[128px] lg:px-[165px]">
+		<main className="flex flex-col flex-1 p-[24px] md:max-lg:px-[40px] md:py-[128px] lg:px-[165px]">
 			<section className="flex flex-col lg:flex-row lg:justify-between md:max-lg:gap-[66px] lg:gap-[60px] lg:pt-[289px]">
 				<section className="flex flex-col justify-center items-center lg:items-start gap-[24px] max-w-[100vw] lg:max-w-[50vw]">
 					<p className="text-center font-Barlow-Condensed text-base md:text-[28px] font-normal text-custom-light-blue tracking-[15%] md:tracking-[4px] uppercase p-0">So, you want to travel to</p>

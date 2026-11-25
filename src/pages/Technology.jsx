@@ -17,11 +17,11 @@ export default function Technology() {
 	const imageName = dynamicImageSrcGenerator(queryInfo)
 
 	return (
-		<main className="px-[24px] pt-[24px] pb-[48px] md:max-lg:p-[40px] lg:ps-[165px] lg:pe-0 lg:py-[48px]">
-			<section className="size-full flex flex-col gap-[24px]">
+		<main className="flex flex-col flex-1 px-[24px] pt-[24px] pb-[48px] md:max-lg:p-[40px] lg:ps-[165px] lg:pe-0 lg:py-[48px]">
+			<section className="w-full flex flex-col flex-1 gap-[24px]">
 				<SectionEyebrow value="03" message="Space launch 101" />
 				{queryInfo && (
-					<section className="size-full flex flex-1 flex-col justify-center lg:flex-row-reverse gap-[32px]">
+					<section className="w-full flex flex-1 flex-col justify-center lg:flex-row-reverse lg:items-center gap-[32px]">
 						<div className="max-w-dvw lg:max-w-[50dvw] pt-[64px] lg:pt-0 flex flex-col lg:justify-center max-md:-mx-[24px] md:max-lg:-mx-[40px] lg:h-[600px]">
 							<LazyImage name={imageName + "-landscape"} alt={`${queryInfo.name} image`} subFolder="technologies/landscapes" className="w-full h-full lg:w-[50dvw] object-fill" sources={[{ media: "(min-width: 64rem)", name: imageName + "-portrait", subFolder: "technologies/portraits" }]} />
 						</div>
