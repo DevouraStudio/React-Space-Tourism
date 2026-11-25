@@ -1,0 +1,55 @@
+import { Link } from "react-router"
+
+import SectionEyebrow from "../components/SectionEyebrow/SectionEyebrow"
+import LazyImage from "../components/LazyImage/LazyImage"
+
+import { useQueryValidation } from "../hooks/useQueryValidation"
+
+import { technologies } from "../data.json"
+import { dynamicImageSrcGenerator } from "../utils/dynamicImageSrcGenerator"
+import { activeNumeralPaginationClassName } from "../utils/activeClassName"
+
+const linkClasses = "flex flex-col justify-center items-center size-[40px] rounded-full bg-transparent inset-ring inset-ring-white/25 hover:inset-ring-white font-Bellefair font-normal text-lg text-center transition duration-600 ease-slow-spring "
+
+export default function Technology() {
+	const { queryInfo, queryParam } = useQueryValidation("name", "launch vehicle", technologies)
+
+	const imageName = dynamicImageSrcGenerator(queryInfo)
+
+	return (
+		<main className="px-[24px] pt-[24px] pb-[48px]">
+			<section className="size-full flex flex-col gap-[24px]">
+				<SectionEyebrow value="03" message="Space launch 101" />
+				{queryInfo && (
+					<section className="size-full flex flex-col gap-[32px]">
+						<div className="max-w-dvw pt-[64px] flex flex-col -mx-[24px]">
+							<LazyImage name={imageName + "-landscape"} alt={`${queryInfo.name} image`} subFolder="technologies" className="size-full object-fill" />
+						</div>
+						<section className="w-full flex flex-col gap-[40px]">
+							<nav className="w-full">
+								<menu className="w-full flex justify-center gap-[16px]">
+									{technologies.map((tech, index) => {
+										const techName = tech.name.toLowerCase()
+
+										const techNum = index + 1
+
+										const isActive = techName === queryParam
+
+										return <Link key={tech.name} to={`/technologies?name=${techName}`} aria-label={`${techNum} - ${tech.name}`} className={activeNumeralPaginationClassName(isActive, linkClasses)} >{techNum}</Link>
+									})}
+								</menu>
+							</nav>
+							<section className="w-full flex flex-col gap-[16px]">
+								<div className="w-full flex flex-col gap-[16px]">
+									<p className="w-full font-Bellefair font-normal text-lg text-center text-white/50 uppercase">The terminology...</p>
+									<h1 className="w-full font-Bellefair font-normal text-2xl text-center text-white uppercase">{queryInfo.name}</h1>
+								</div>
+								<p className="w-full font-Barlow font-normal text-[15px]/[180%] text-center text-custom-light-blue">{queryInfo.description}</p>
+							</section>
+						</section>
+					</section>
+				)}
+			</section>
+		</main>
+	)
+}
