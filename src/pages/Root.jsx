@@ -2,7 +2,7 @@ import { Outlet, useLocation } from "react-router"
 
 import Navbar from "../components/Navbar/Navbar"
 
-const rootWrapperClasses = "min-h-screen bg-no-repeat bg-center bg-cover "
+const rootWrapperClasses = "flex flex-col min-h-screen bg-no-repeat bg-center bg-cover "
 
 export default function Root() {
 	const { pathname } = useLocation()
