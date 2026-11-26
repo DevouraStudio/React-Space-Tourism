@@ -14,7 +14,7 @@ const router = createBrowserRouter([
       { index: true, element: <Homepage /> },
       { path: "destinations", element: <Destination />, loader: ({ request }) => queryLoader(request, "name", "moon") },
       { path: "crews", element: <Crew />, loader: ({ request }) => queryLoader(request, "role", "commander") },
-      { path: "technologies", element: <Technology /> }
+      { path: "technologies", element: <Technology />, loader: ({ request }) => queryLoader(request, "name", "launch vehicle") }
     ]
   }
 ])
