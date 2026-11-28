@@ -5,12 +5,13 @@ import Homepage from "../../pages/Homepage"
 import Destination from '../../pages/Destination'
 import Crew from '../../pages/Crew'
 import Technology from "../../pages/Technology"
+import ErrorPage from '../../pages/ErrorPage'
 
 import { loader as queryLoader } from "../../loaders/queryLoader"
 
 const router = createBrowserRouter([
   {
-    path: "/", element: <Root />, children: [
+    path: "/", element: <Root />, errorElement: <ErrorPage />, children: [
       { index: true, element: <Homepage /> },
       { path: "destinations", element: <Destination />, loader: ({ request }) => queryLoader(request, "name", "moon") },
       { path: "crews", element: <Crew />, loader: ({ request }) => queryLoader(request, "role", "commander") },
