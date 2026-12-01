@@ -22,3 +22,7 @@
 	--background-image-desktop-error: url("./assets/backgrounds/error/background-desktop-astronaut.jpg");
 	--ease-slow-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+:root {
+	--ease-slow-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
