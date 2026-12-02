@@ -24,7 +24,13 @@ export default function Destination() {
 				<SectionEyebrow value="01" message="Pick your destination" />
 				<section className="flex flex-col flex-1 lg:flex-row lg:items-center gap-[32px]">
 					<div className="flex justify-center py-[26.5px] md:max-lg:py-[42px] lg:py-[127px] size-full">
-						<LazyImage name={`image-${queryInfo.name.toLowerCase()}`} alt={`The ${queryInfo.name} Image`} subFolder="destinations" className="size-[150px] md:max-lg:size-[300px] lg:size-[480px] object-contain" />
+						<LazyImage name={`image-${queryInfo.name.toLowerCase()}`}
+							alt={`The ${queryInfo.name} Image`}
+							subFolder="destinations"
+							className="size-[150px] md:max-lg:size-[300px] lg:size-[480px] object-contain"
+							loading="eager"
+							fetchPriority="high"
+						/>
 					</div>
 					<section className="flex flex-col w-full md:max-lg:size-full md:max-lg:py-[11.5px] md:max-lg:px-[87px] lg:py-[133px] lg:px-[47px] gap-[24px] lg:gap-[40px]">
 						<nav className="flex justify-center w-full">
