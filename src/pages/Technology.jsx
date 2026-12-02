@@ -25,7 +25,14 @@ export default function Technology() {
 				<SectionEyebrow value="03" message="Space launch 101" />
 				<section className="w-full flex flex-1 flex-col justify-center lg:flex-row-reverse lg:items-center gap-[32px]">
 					<div className="max-w-dvw lg:max-w-[50dvw] pt-[64px] lg:pt-0 flex flex-col lg:justify-center max-md:-mx-[24px] md:max-lg:-mx-[40px] lg:h-[600px]">
-						<LazyImage name={imageName + "-landscape"} alt={`${queryInfo.name} image`} subFolder="technologies/landscapes" className="w-full h-full lg:w-[50dvw] object-fill" sources={[{ media: "(min-width: 64rem)", name: imageName + "-portrait", subFolder: "technologies/portraits" }]} />
+						<LazyImage name={imageName + "-landscape"}
+							alt={`${queryInfo.name} image`}
+							subFolder="technologies/landscapes"
+							className="w-full h-full lg:w-[50dvw] object-fill"
+							sources={[{ media: "(min-width: 64rem)", name: imageName + "-portrait", subFolder: "technologies/portraits" }]}
+							loading="eager"
+							fetchPriority="high"
+						/>
 					</div>
 					<section className="w-full lg:w-[50dvw] flex flex-col lg:flex-row gap-[40px] lg:gap-[64px]">
 						<nav className="w-full lg:w-fit flex justify-center items-center">

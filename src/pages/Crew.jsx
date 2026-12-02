@@ -54,6 +54,8 @@ export default function Crew() {
 								alt={queryInfo.name}
 								subFolder="crews"
 								className="w-full h-full object-contain lg:object-bottom drop-shadow-[0_6px_18px_rgba(0,0,0,0.12)]"
+								loading="eager"
+								fetchPriority="high"
 							/>
 							<div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent from-60% via-[#0b0b18]/40 via-80% to-[#0b0b18]" />
 						</div>
