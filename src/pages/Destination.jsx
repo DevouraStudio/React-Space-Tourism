@@ -65,10 +65,14 @@ export default function Destination() {
 	}
 
 	return (
-		<main className="flex flex-col flex-1 p-[24px] md:max-lg:px-[40px] md:max-lg:py-[40px] lg:px-[165px] lg:py-[48px]">
-			<section className="flex flex-col flex-1 justify-center max-w-screen size-full gap-[24px]">
-				{destinationContent}
-			</section>
-		</main>
+		<>
+			<title>Destination | Space Tourism</title>
+
+			<main className="flex flex-col flex-1 p-[24px] md:max-lg:px-[40px] md:max-lg:py-[40px] lg:px-[165px] lg:py-[48px]">
+				<section className="flex flex-col flex-1 justify-center max-w-screen size-full gap-[24px]">
+					{destinationContent}
+				</section>
+			</main>
+		</>
 	)
 }
