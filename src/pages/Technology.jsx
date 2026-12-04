@@ -3,6 +3,7 @@ import { Link } from "react-router"
 import SectionEyebrow from "../components/SectionEyebrow/SectionEyebrow"
 import LazyImage from "../components/LazyImage/LazyImage"
 import Error from "../components/Error/Error"
+import PageTransition from "../components/PageTransition/PageTransition"
 
 import { useQueryValidation } from "../hooks/useQueryValidation"
 
@@ -65,7 +66,7 @@ export default function Technology() {
 	}
 
 	return (
-		<>
+		<PageTransition>
 			<title>{`${queryInfo?.name?.toUpperCase() || "Unknown"} | Technology | Space Tourism`}</title>
 			<meta name="description" content="Discover the technology powering modern space exploration, from launch vehicles and spaceports to advanced space capsules." />
 
@@ -74,6 +75,6 @@ export default function Technology() {
 					{techContent}
 				</section>
 			</main>
-		</>
+		</PageTransition>
 	)
 }

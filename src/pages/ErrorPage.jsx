@@ -1,10 +1,11 @@
 import Navbar from "../components/Navbar/Navbar"
 import HeroContent from "../components/HeroContent/HeroContent"
 import HeroAction from "../components/HeroAction/HeroAction"
+import PageTransition from "../components/PageTransition/PageTransition"
 
 export default function ErrorPage() {
 	return (
-		<>
+		<PageTransition>
 			<title>404 | Page Not Found!</title>
 			<meta name="description" content="The page you're looking for could not be found. Return to Space Tourism and continue exploring the universe." />
 
@@ -21,6 +22,6 @@ export default function ErrorPage() {
 					</section>
 				</main>
 			</div>
-		</>
+		</PageTransition>
 	)
 }

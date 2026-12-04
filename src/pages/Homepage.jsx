@@ -1,9 +1,10 @@
 import HeroContent from "../components/HeroContent/HeroContent"
 import HeroAction from "../components/HeroAction/HeroAction"
+import PageTransition from "../components/PageTransition/PageTransition"
 
 export default function Homepage() {
 	return (
-		<>
+		<PageTransition>
 			<title>Space Tourism | Explore The Universe</title>
 			<meta name="description" content="Discover the wonders of space with Space Tourism. Explore distant destinations, meet our crew, and learn about the technology behind space exploration." />
 
@@ -19,6 +20,6 @@ export default function Homepage() {
 					</HeroAction>
 				</section>
 			</main>
-		</>
+		</PageTransition>
 	)
 }

@@ -10,6 +10,7 @@ import LazyImage from "../components/LazyImage/LazyImage"
 import DestinationStatistics from "../components/DestinationStatistics/DestinationStatistics"
 import SectionEyebrow from "../components/SectionEyebrow/SectionEyebrow"
 import Error from "../components/Error/Error"
+import PageTransition from "../components/PageTransition/PageTransition"
 
 const navLinkClasses = "font-Barlow-Condensed font-normal text-sm md:text-base tracking-[15%] md:tracking-[2px] text-custom-light-blue h-[32px]"
 
@@ -65,7 +66,7 @@ export default function Destination() {
 	}
 
 	return (
-		<>
+		<PageTransition>
 			<title>{`${queryInfo?.name?.toUpperCase() || "Unknown"} | Destination | Space Tourism`}</title>
 			<meta name="description" content="Explore fascinating destinations beyond Earth. Discover the Moon, Mars, Europa, and Titan, and learn more about their unique characteristics." />
 
@@ -74,6 +75,6 @@ export default function Destination() {
 					{destinationContent}
 				</section>
 			</main>
-		</>
+		</PageTransition>
 	)
 }
