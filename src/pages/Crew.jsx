@@ -3,6 +3,7 @@ import { Link } from "react-router"
 import SectionEyebrow from "../components/SectionEyebrow/SectionEyebrow"
 import LazyImage from "../components/LazyImage/LazyImage"
 import Error from "../components/Error/Error"
+import PageTransition from "../components/PageTransition/PageTransition"
 
 import { crews } from "../data.json"
 
@@ -69,7 +70,7 @@ export default function Crew() {
 	}
 
 	return (
-		<>
+		<PageTransition>
 			<title>Crew | Space Tourism</title>
 
 			<main className="flex flex-col flex-1 p-[24px] md:max-lg:px-[40px] md:max-lg:py-[40px] lg:px-[165px] lg:py-[48px]">
@@ -77,6 +78,6 @@ export default function Crew() {
 					{crewContent}
 				</section>
 			</main>
-		</>
+		</PageTransition>
 	)
 }

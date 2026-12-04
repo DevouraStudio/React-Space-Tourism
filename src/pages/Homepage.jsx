@@ -1,9 +1,10 @@
 import HeroContent from "../components/HeroContent/HeroContent"
 import HeroAction from "../components/HeroAction/HeroAction"
+import PageTransition from "../components/PageTransition/PageTransition"
 
 export default function Homepage() {
 	return (
-		<>
+		<PageTransition>
 			<title>Space Tourism | Explore The Universe</title>
 
 			<main className="flex flex-col flex-1 p-[24px] md:max-lg:px-[40px] md:py-[128px] lg:px-[165px]">
@@ -18,6 +19,6 @@ export default function Homepage() {
 					</HeroAction>
 				</section>
 			</main>
-		</>
+		</PageTransition>
 	)
 }

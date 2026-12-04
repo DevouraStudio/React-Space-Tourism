@@ -10,6 +10,7 @@ import LazyImage from "../components/LazyImage/LazyImage"
 import DestinationStatistics from "../components/DestinationStatistics/DestinationStatistics"
 import SectionEyebrow from "../components/SectionEyebrow/SectionEyebrow"
 import Error from "../components/Error/Error"
+import PageTransition from "../components/PageTransition/PageTransition"
 
 const navLinkClasses = "font-Barlow-Condensed font-normal text-sm md:text-base tracking-[15%] md:tracking-[2px] text-custom-light-blue h-[32px]"
 
@@ -65,7 +66,7 @@ export default function Destination() {
 	}
 
 	return (
-		<>
+		<PageTransition>
 			<title>Destination | Space Tourism</title>
 
 			<main className="flex flex-col flex-1 p-[24px] md:max-lg:px-[40px] md:max-lg:py-[40px] lg:px-[165px] lg:py-[48px]">
@@ -73,6 +74,6 @@ export default function Destination() {
 					{destinationContent}
 				</section>
 			</main>
-		</>
+		</PageTransition>
 	)
 }

@@ -1,10 +1,11 @@
 import Navbar from "../components/Navbar/Navbar"
 import HeroContent from "../components/HeroContent/HeroContent"
 import HeroAction from "../components/HeroAction/HeroAction"
+import PageTransition from "../components/PageTransition/PageTransition"
 
 export default function ErrorPage() {
 	return (
-		<>
+		<PageTransition>
 			<title>404 | Page Not Found!</title>
 
 			<div className="flex flex-col min-h-screen bg-mobile-error md:max-lg:bg-tablet-error lg:bg-desktop-error bg-no-repeat bg-center bg-cover ">
@@ -20,6 +21,6 @@ export default function ErrorPage() {
 					</section>
 				</main>
 			</div>
-		</>
+		</PageTransition>
 	)
 }

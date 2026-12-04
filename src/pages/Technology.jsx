@@ -3,6 +3,7 @@ import { Link } from "react-router"
 import SectionEyebrow from "../components/SectionEyebrow/SectionEyebrow"
 import LazyImage from "../components/LazyImage/LazyImage"
 import Error from "../components/Error/Error"
+import PageTransition from "../components/PageTransition/PageTransition"
 
 import { useQueryValidation } from "../hooks/useQueryValidation"
 
@@ -65,7 +66,7 @@ export default function Technology() {
 	}
 
 	return (
-		<>
+		<PageTransition>
 			<title>Technology | Space Tourism</title>
 
 			<main className="flex flex-col flex-1 px-[24px] pt-[24px] pb-[48px] md:max-lg:p-[40px] lg:ps-[165px] lg:pe-0 lg:py-[48px]">
@@ -73,6 +74,6 @@ export default function Technology() {
 					{techContent}
 				</section>
 			</main>
-		</>
+		</PageTransition>
 	)
 }
