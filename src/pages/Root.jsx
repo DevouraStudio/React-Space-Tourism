@@ -18,7 +18,7 @@ export default function Root() {
 			return rootWrapperClasses + "bg-mobile-crew md:max-lg:bg-tablet-crew lg:bg-desktop-crew"
 		}
 		else if (pathname === "/technologies") {
-			return rootWrapperClasses + "bg-mobile-technology"
+			return rootWrapperClasses + "bg-mobile-technology md:max-lg:bg-tablet-technology"
 		}
 		return rootWrapperClasses
 	}
