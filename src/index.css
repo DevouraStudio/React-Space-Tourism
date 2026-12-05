@@ -18,5 +18,6 @@
 	--background-image-desktop-crew: url("./assets/backgrounds/crew/background-crew-desktop.jpg");
 	--background-image-mobile-technology: url("./assets/backgrounds/technology/background-technology-mobile.jpg");
 	--background-image-tablet-technology: url("./assets/backgrounds/technology/background-technology-tablet.jpg");
+	--background-image-desktop-technology: url("./assets/backgrounds/technology/background-technology-desktop.jpg");
 	--ease-slow-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
