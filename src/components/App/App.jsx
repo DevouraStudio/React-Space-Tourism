@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider } from "react-router"
 
 import { SpeedInsights } from "@vercel/speed-insights/react"
+import { Analytics } from "@vercel/analytics/react"
 
 import Root from "../../pages/Root"
 // import Homepage from "../../pages/Homepage"
@@ -75,6 +76,7 @@ function App() {
     <>
       <RouterProvider router={router} />
       <SpeedInsights />
+      <Analytics />
     </>
   )
 }
