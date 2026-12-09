@@ -1,21 +1,69 @@
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { createBrowserRouter, RouterProvider } from "react-router"
 
 import Root from "../../pages/Root"
-import Homepage from "../../pages/Homepage"
-import Destination from '../../pages/Destination'
-import Crew from '../../pages/Crew'
-import Technology from "../../pages/Technology"
-import ErrorPage from '../../pages/ErrorPage'
-
-import { loader as queryLoader } from "../../loaders/queryLoader"
+// import Homepage from "../../pages/Homepage"
+// import Destination from '../../pages/Destination'
+// import Crew from '../../pages/Crew'
+// import Technology from "../../pages/Technology"
+import ErrorPage from "../../pages/ErrorPage"
 
 const router = createBrowserRouter([
   {
-    path: "/", element: <Root />, errorElement: <ErrorPage />, children: [
-      { index: true, element: <Homepage /> },
-      { path: "destination", element: <Destination />, loader: ({ request }) => queryLoader(request, "name", "moon") },
-      { path: "crew", element: <Crew />, loader: ({ request }) => queryLoader(request, "role", "commander") },
-      { path: "technology", element: <Technology />, loader: ({ request }) => queryLoader(request, "name", "launch vehicle") }
+    path: "/",
+    element: <Root />,
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        index: true,
+        lazy: () => import("../../pages/Homepage").then(component => {
+          return {
+            Component: component.default
+          }
+        }
+        )
+      },
+      {
+        path: "destination",
+        lazy: async () => {
+          const [component, loader] = await Promise.all([
+            import("../../pages/Destination"),
+            import("../../loaders/queryLoader")
+          ])
+
+          return {
+            Component: component.default,
+            loader: ({ request }) => loader.loader(request, "name", "moon")
+          }
+        }
+      },
+      {
+        path: "crew",
+        lazy: async () => {
+          const [component, loader] = await Promise.all([
+            import("../../pages/Crew"),
+            import("../../loaders/queryLoader")
+          ])
+
+          return {
+            Component: component.default,
+            loader: ({ request }) => loader.loader(request, "role", "commander")
+          }
+        }
+      },
+      {
+        path: "technology",
+        lazy: async () => {
+          const [component, loader] = await Promise.all([
+            import("../../pages/Technology"),
+            import("../../loaders/queryLoader")
+          ])
+
+          return {
+            Component: component.default,
+            loader: ({ request }) => loader.loader(request, "name", "launch vehicle")
+          }
+        }
+      }
     ]
   }
 ])
