@@ -39,7 +39,7 @@ export default function Destination() {
 								{destinations.map(destination => {
 									const isActive = destination.name.toLowerCase() === queryParam
 
-									return <Link key={destination.name} className={activeNavItemClassName(isActive, navLinkClasses)} to={`/destination?name=${destination.name.toLowerCase()}`} >
+									return <Link key={destination.name} className={activeNavItemClassName(isActive, navLinkClasses)} to={`/destination?name=${destination.name.toLowerCase()}`} aria-current={isActive ? "page" : undefined} >
 										{destination.name.toUpperCase()}
 									</Link>
 								})}

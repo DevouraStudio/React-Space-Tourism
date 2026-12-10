@@ -42,7 +42,7 @@ export default function Crew() {
 
 										const isActive = role === queryParam
 
-										return <Link key={member.role} to={`/crew?role=${role}`} className={activePaginationClassName(isActive, linkClasses)} aria-label={member.role} ></Link>
+										return <Link key={member.role} to={`/crew?role=${role}`} className={activePaginationClassName(isActive, linkClasses)} aria-label={member.role} aria-current={isActive ? "page" : undefined} ></Link>
 									})}
 								</menu>
 							</nav>
