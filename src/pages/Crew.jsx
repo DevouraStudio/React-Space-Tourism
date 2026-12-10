@@ -29,7 +29,7 @@ export default function Crew() {
 					<div className="w-full lg:flex-1 lg:min-w-0 h-full md:max-lg:px-[88px] md:max-lg:pb-[32px]">
 						<section className="size-full flex flex-col items-center gap-[24px] lg:gap-[clamp(24px,2.778vw,40px)] pt-[40px] lg:pt-0">
 							<section className="w-full h-full lg:h-auto lg:flex-1 flex flex-col justify-center items-center gap-[24px]">
-								<section className="w-full flex flex-col items-center gap-[8px] md:gap-[16px] ">
+								<section className="w-full flex flex-col items-center gap-[8px] md:gap-[16px]" aria-live="polite" aria-atomic="true">
 									<p className="w-full text-white/50 text-center lg:text-start font-Bellefair font-normal text-sm md:max-lg:text-2xl lg:text-[length:clamp(22px,2.222vw,32px)] uppercase">{queryInfo.role}</p>
 									<h1 className="w-full text-white text-center lg:text-start font-Bellefair font-normal text-2xl md:max-lg:text-[40px] lg:text-[length:clamp(40px,3.889vw,56px)] uppercase">{queryInfo.name}</h1>
 								</section>

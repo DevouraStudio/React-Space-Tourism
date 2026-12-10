@@ -50,7 +50,7 @@ export default function Technology() {
 							</menu>
 						</nav>
 						<section className="w-full flex flex-col lg:justify-center items-center gap-[16px] lg:gap-[24px]">
-							<div className="w-full flex flex-col gap-[16px]">
+							<div className="w-full flex flex-col gap-[16px]" aria-live="polite" aria-atomic="true">
 								<p className="w-full font-Bellefair font-normal text-lg md:max-lg:text-2xl lg:text-[32px] text-center lg:text-start text-white/50 uppercase">The terminology...</p>
 								<h1 className="w-full font-Bellefair font-normal text-2xl md:max-lg:text-[40px] lg:text-[56px] text-center lg:text-start text-white uppercase">{queryInfo.name}</h1>
 							</div>

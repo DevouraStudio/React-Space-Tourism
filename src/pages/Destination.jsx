@@ -45,7 +45,7 @@ export default function Destination() {
 								})}
 							</menu>
 						</nav>
-						<div className="flex flex-col gap-[16px]">
+						<div className="flex flex-col gap-[16px]" aria-live="polite" aria-atomic="true">
 							<h1 className="text-center lg:text-start w-full text-white font-Bellefair font-normal text-[56px] md:max-lg:text-[80px] lg:text-8xl uppercase">{queryInfo.name}</h1>
 							<p className="w-full text-center lg:text-start text-custom-light-blue font-Barlow font-normal text-[15px]/[180%] md:max-lg:text-base/[180%]">{queryInfo.description}</p>
 						</div>
