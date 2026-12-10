@@ -71,6 +71,7 @@ export default function Crew() {
 	return (
 		<>
 			<title>{`${queryInfo?.name?.toUpperCase() || "Unknown"} | Crew | Space Tourism`}</title>
+			<meta name="description" content="Meet the experienced crew behind our space missions. Discover the astronauts, their roles, and the people making space exploration possible." />
 
 			<main className="flex flex-col flex-1 p-[24px] md:max-lg:px-[40px] md:max-lg:py-[40px] lg:px-[165px] lg:py-[48px]">
 				<section className="size-full flex flex-col flex-1 justify-center gap-[24px]">

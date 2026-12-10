@@ -6,6 +6,7 @@ export default function ErrorPage() {
 	return (
 		<>
 			<title>404 | Page Not Found!</title>
+			<meta name="description" content="The page you're looking for could not be found. Return to Space Tourism and continue exploring the universe." />
 
 			<div className="flex flex-col min-h-screen bg-mobile-error md:max-lg:bg-tablet-error lg:bg-desktop-error bg-no-repeat bg-center bg-cover ">
 				<Navbar />

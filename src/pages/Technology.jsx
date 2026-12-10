@@ -67,6 +67,7 @@ export default function Technology() {
 	return (
 		<>
 			<title>{`${queryInfo?.name?.toUpperCase() || "Unknown"} | Technology | Space Tourism`}</title>
+			<meta name="description" content="Discover the technology powering modern space exploration, from launch vehicles and spaceports to advanced space capsules." />
 
 			<main className="flex flex-col flex-1 px-[24px] pt-[24px] pb-[48px] md:max-lg:p-[40px] lg:ps-[165px] lg:pe-0 lg:py-[48px]">
 				<section className="w-full flex flex-col flex-1 justify-center gap-[24px]">

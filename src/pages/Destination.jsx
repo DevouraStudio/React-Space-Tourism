@@ -67,6 +67,7 @@ export default function Destination() {
 	return (
 		<>
 			<title>{`${queryInfo?.name?.toUpperCase() || "Unknown"} | Destination | Space Tourism`}</title>
+			<meta name="description" content="Explore fascinating destinations beyond Earth. Discover the Moon, Mars, Europa, and Titan, and learn more about their unique characteristics." />
 
 			<main className="flex flex-col flex-1 p-[24px] md:max-lg:px-[40px] md:max-lg:py-[40px] lg:px-[165px] lg:py-[48px]">
 				<section className="flex flex-col flex-1 justify-center max-w-screen size-full gap-[24px]">

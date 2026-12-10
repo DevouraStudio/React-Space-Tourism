@@ -5,6 +5,7 @@ export default function Homepage() {
 	return (
 		<>
 			<title>Space Tourism | Explore The Universe</title>
+			<meta name="description" content="Discover the wonders of space with Space Tourism. Explore distant destinations, meet our crew, and learn about the technology behind space exploration." />
 
 			<main className="flex flex-col flex-1 p-[24px] md:max-lg:px-[40px] md:py-[128px] lg:px-[165px]">
 				<section className="flex flex-col lg:flex-row lg:justify-between md:max-lg:gap-[66px] lg:gap-[60px] lg:pt-[289px]">
