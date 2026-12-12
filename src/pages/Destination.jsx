@@ -39,7 +39,7 @@ export default function Destination() {
 								{destinations.map(destination => {
 									const isActive = destination.name.toLowerCase() === queryParam
 
-									return <Link key={destination.name} className={activeNavItemClassName(isActive, navLinkClasses)} to={`/destinations?name=${destination.name.toLowerCase()}`} >
+									return <Link key={destination.name} className={activeNavItemClassName(isActive, navLinkClasses)} to={`/destination?name=${destination.name.toLowerCase()}`} >
 										{destination.name.toUpperCase()}
 									</Link>
 								})}

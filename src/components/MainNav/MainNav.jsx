@@ -4,9 +4,9 @@ import { activeNavItemClassName } from "../../utils/activeClassName"
 
 const navItems = [
 	{ number: "00", label: "Home", path:"/" },
-	{ number: "01", label: "Destination", path:"/destinations" },
-	{ number: "02", label: "Crew", path:"/crews" },
-	{ number: "03", label: "Technology", path:"/technologies" },
+	{ number: "01", label: "Destination", path:"/destination" },
+	{ number: "02", label: "Crew", path:"/crew" },
+	{ number: "03", label: "Technology", path:"/technology" },
 ]
 
 export default function Nav({ mobile }) {

@@ -11,13 +11,13 @@ export default function Root() {
 		if (pathname === "/") {
 			return rootWrapperClasses + "bg-mobile-home md:max-lg:bg-tablet-home lg:bg-desktop-home"
 		}
-		else if (pathname === "/destinations") {
+		else if (pathname === "/destination") {
 			return rootWrapperClasses + "bg-mobile-destination md:max-lg:bg-tablet-destination lg:bg-desktop-destination"
 		}
-		else if (pathname === "/crews") {
+		else if (pathname === "/crew") {
 			return rootWrapperClasses + "bg-mobile-crew md:max-lg:bg-tablet-crew lg:bg-desktop-crew"
 		}
-		else if (pathname === "/technologies") {
+		else if (pathname === "/technology") {
 			return rootWrapperClasses + "bg-mobile-technology md:max-lg:bg-tablet-technology lg:bg-desktop-technology"
 		}
 		return rootWrapperClasses

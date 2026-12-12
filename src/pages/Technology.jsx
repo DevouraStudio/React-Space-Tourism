@@ -45,7 +45,7 @@ export default function Technology() {
 
 									const isActive = techName === queryParam
 
-									return <Link key={tech.name} to={`/technologies?name=${techName}`} aria-label={`${techNum} - ${tech.name}`} className={activeNumeralPaginationClassName(isActive, linkClasses)} >{techNum}</Link>
+									return <Link key={tech.name} to={`/technology?name=${techName}`} aria-label={`${techNum} - ${tech.name}`} className={activeNumeralPaginationClassName(isActive, linkClasses)} >{techNum}</Link>
 								})}
 							</menu>
 						</nav>
